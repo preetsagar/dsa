@@ -2,6 +2,8 @@ package com.learn.springboot.learning;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -199,5 +201,16 @@ class ProdProfile{
 class UatProfile{
     public UatProfile(){
         System.out.println("UatProfile created");
+    }
+}
+
+
+@Component
+@Aspect
+class AspectClass{
+
+    @Before("execution(* com.learn.springboot.controller.UserController.testPathVariable(..))")
+    public void test(){
+        System.out.println("Aspet oriented Programming");
     }
 }
