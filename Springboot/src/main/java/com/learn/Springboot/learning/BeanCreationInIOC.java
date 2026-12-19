@@ -4,6 +4,7 @@ import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Lazy;
+import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -96,6 +97,7 @@ class child1 implements ParentInterface{
     }
 }
 
+@Primary
 @Component
 class child2 implements ParentInterface{
     public child2(){
