@@ -4,9 +4,13 @@ import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperties;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
+
+import java.util.Objects;
 
 @Component
 @Lazy
@@ -115,5 +119,42 @@ class AnotherClassWhichHasTheDependencyOnParentInterface{
 
     public AnotherClassWhichHasTheDependencyOnParentInterface(){
         System.out.println("AnotherClassWhichHasTheDependencyOnParentInterface created");
+    }
+}
+
+@Component
+@ConditionalOnProperty(prefix = "mySql", value = "enabled", havingValue = "true", matchIfMissing = false)
+class MySqlBean{
+    public MySqlBean(){
+        System.out.println("MySqlBean created");
+    }
+}
+
+@Component
+@ConditionalOnProperty(prefix = "noSql", value = "enabled", havingValue = "true", matchIfMissing = false)
+class NoSqlBean{
+    public NoSqlBean(){
+        System.out.println("NoSqlBean created");
+    }
+}
+
+@Component
+class ConditionOnPropertyBean{
+
+    @Autowired(required = false)
+    MySqlBean mySqlBean;
+
+    @Autowired(required = false)
+    NoSqlBean noSqlBean;
+
+    public ConditionOnPropertyBean(){
+        System.out.println("ConditionOnPropertyBean created");
+    }
+
+    @PostConstruct
+    public void test(){
+        System.out.println("ConditionOnPropertyBean Created");
+        System.out.println("MySqlBean " + ((Objects.isNull(mySqlBean)) ? "null" : mySqlBean.hashCode()));
+        System.out.println("NoSqlBean " + ((Objects.isNull(noSqlBean)) ? "null" : noSqlBean.hashCode()));
     }
 }
