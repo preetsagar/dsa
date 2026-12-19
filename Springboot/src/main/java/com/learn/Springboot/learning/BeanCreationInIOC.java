@@ -21,10 +21,11 @@ class lazyBean {
 @Component
 class EagerBean{
 
-    @Autowired
-    lazyBean  lazyBean;
+    public final lazyBean  lazyBean;
 
-    public EagerBean(){
+    @Autowired
+    public EagerBean(lazyBean lazyBean){
+        this.lazyBean = lazyBean;
         System.out.println("EagerBean created");
     }
 
@@ -44,8 +45,8 @@ class EagerBean{
 }
 
 public class BeanCreationInIOC {
-    public static void main(String[] args) {
-        EagerBean eagerBean = new EagerBean();
-        eagerBean.process();
-    }
+//    public static void main(String[] args) {
+//        EagerBean eagerBean = new EagerBean();
+//        eagerBean.process();
+//    }
 }
