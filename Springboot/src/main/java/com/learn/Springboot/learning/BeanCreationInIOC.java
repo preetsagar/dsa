@@ -85,3 +85,31 @@ class CircularDependencyBean2{
 //        System.out.println("In postConstruct of CircularDependencyBean2" + circularDependencyBean1);
 //    }
 }
+
+
+interface ParentInterface{}
+
+@Component
+class child1 implements ParentInterface{
+    public child1(){
+        System.out.println("child1 created");
+    }
+}
+
+@Component
+class child2 implements ParentInterface{
+    public child2(){
+        System.out.println("child2 created");
+    }
+}
+
+@Component
+class AnotherClassWhichHasTheDependencyOnParentInterface{
+
+    @Autowired
+    private ParentInterface parentInterface;
+
+    public AnotherClassWhichHasTheDependencyOnParentInterface(){
+        System.out.println("AnotherClassWhichHasTheDependencyOnParentInterface created");
+    }
+}
