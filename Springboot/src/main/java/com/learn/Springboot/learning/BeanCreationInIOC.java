@@ -65,18 +65,23 @@ class CircularDependencyBean1{
 
     @PostConstruct
     public void process(){
-
-        System.out.println("In " + circularDependencyBean2);
+        System.out.println("In postConstruct of CircularDependencyBean1" + circularDependencyBean2);
     }
 }
 
 @Component
 class CircularDependencyBean2{
 
+    @Lazy
     @Autowired
     private CircularDependencyBean1 circularDependencyBean1;
 
     public CircularDependencyBean2(){
         System.out.println("CircularDependencyBean2 created");
     }
+
+//    @PostConstruct
+//    public void process(){
+//        System.out.println("In postConstruct of CircularDependencyBean2" + circularDependencyBean1);
+//    }
 }
