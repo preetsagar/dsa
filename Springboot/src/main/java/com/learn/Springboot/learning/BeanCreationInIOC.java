@@ -44,8 +44,8 @@ class EagerBean{
 }
 
 public class BeanCreationInIOC {
-//    public static void main(String[] args) {
-//        EagerBean eagerBean = new EagerBean();
-//        eagerBean.process();
-//    }
+    public static void main(String[] args) {
+        EagerBean eagerBean = new EagerBean();
+        eagerBean.process();
+    }
 }
