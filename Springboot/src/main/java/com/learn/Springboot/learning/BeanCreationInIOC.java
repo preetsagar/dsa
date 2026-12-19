@@ -3,6 +3,7 @@ package com.learn.springboot.learning;
 import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Primary;
 import org.springframework.stereotype.Component;
@@ -97,7 +98,7 @@ class child1 implements ParentInterface{
     }
 }
 
-@Primary
+//@Primary
 @Component
 class child2 implements ParentInterface{
     public child2(){
@@ -108,6 +109,7 @@ class child2 implements ParentInterface{
 @Component
 class AnotherClassWhichHasTheDependencyOnParentInterface{
 
+    @Qualifier("child2")
     @Autowired
     private ParentInterface parentInterface;
 
