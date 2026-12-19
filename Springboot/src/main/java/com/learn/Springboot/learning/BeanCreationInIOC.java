@@ -176,3 +176,28 @@ class LoadProfile{
         System.out.println("UserName: " + userName + ", Password: " + password);
     }
 }
+
+
+@Component
+@Profile("dev")
+class DevProfile{
+    public DevProfile(){
+        System.out.println("DevProfile created");
+    }
+}
+
+@Component
+@Profile("prod")
+class ProdProfile{
+    public ProdProfile(){
+        System.out.println("ProdProfile created");
+    }
+}
+
+@Component
+@Profile("uat")
+class UatProfile{
+    public UatProfile(){
+        System.out.println("UatProfile created");
+    }
+}
