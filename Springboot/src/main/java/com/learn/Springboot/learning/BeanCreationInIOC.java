@@ -50,3 +50,33 @@ public class BeanCreationInIOC {
 //        eagerBean.process();
 //    }
 }
+
+
+
+@Component
+class CircularDependencyBean1{
+
+    @Autowired
+    private CircularDependencyBean2 circularDependencyBean2;
+
+    public CircularDependencyBean1(){
+        System.out.println("CircularDependencyBean1 created");
+    }
+
+    @PostConstruct
+    public void process(){
+
+        System.out.println("In " + circularDependencyBean2);
+    }
+}
+
+@Component
+class CircularDependencyBean2{
+
+    @Autowired
+    private CircularDependencyBean1 circularDependencyBean1;
+
+    public CircularDependencyBean2(){
+        System.out.println("CircularDependencyBean2 created");
+    }
+}
