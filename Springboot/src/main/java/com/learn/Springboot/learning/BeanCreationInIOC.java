@@ -4,10 +4,12 @@ import jakarta.annotation.PostConstruct;
 import jakarta.annotation.PreDestroy;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperties;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.context.annotation.Primary;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 import java.util.Objects;
@@ -156,5 +158,21 @@ class ConditionOnPropertyBean{
         System.out.println("ConditionOnPropertyBean Created");
         System.out.println("MySqlBean " + ((Objects.isNull(mySqlBean)) ? "null" : mySqlBean.hashCode()));
         System.out.println("NoSqlBean " + ((Objects.isNull(noSqlBean)) ? "null" : noSqlBean.hashCode()));
+    }
+}
+
+@Component
+class LoadProfile{
+
+    @Value("${userName}")
+    private String userName;
+
+    @Value("${userPassword}")
+    private String password;
+
+    @PostConstruct
+    public void init(){
+        System.out.println("LoadProfile created from config");
+        System.out.println("UserName: " + userName + ", Password: " + password);
     }
 }
