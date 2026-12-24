@@ -17,6 +17,10 @@ import org.springframework.stereotype.Component;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.*;
+import java.util.function.Consumer;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 @Component
 @Lazy
@@ -451,5 +455,47 @@ class TestImmutablePersonClass{
         oldAddress.setStreet("Street3");
         System.out.println(immutablePersonClass.getName());
         System.out.println(immutablePersonClass.getAddress().getStreet());
+    }
+}
+
+@FunctionalInterface
+interface ABC{
+    void test(String s);
+}
+
+class TestFunctionalInterface{
+
+    public static void main(String[] args) {
+        ABC abc = new ABC() {
+            @Override
+            public void test(String s) {
+                System.out.println(s);
+            }
+        };
+        abc.test("test");
+
+        ABC abc2 = (s) -> System.out.println(s);
+        abc2.test("test2");
+
+        Predicate<Integer> predicate = (i) -> i % 2 == 0;
+        Predicate<Integer> predicate2 = i -> i > 10;
+        System.out.println(predicate.and(predicate2).test(10));
+        System.out.println(predicate.and(predicate2).test(12));
+        System.out.println(predicate.and(predicate2).test(13));
+
+        Consumer<Integer> consumer = (i) -> System.out.println("final" + i);
+        Consumer<Integer> consumer2 = (i) -> System.out.println("Second " + i);
+        Consumer<Integer> consumer3 = (i) -> System.out.println("First " + i);
+
+        consumer3.andThen(consumer2).andThen(consumer).accept(1);
+
+        Function<String, Integer> function = (s) -> s.length();
+        System.out.println(function.apply("Hello"));
+
+        Supplier<Integer> supplier = () -> {
+            return (int) (Math.random() * 101);
+        };
+        System.out.println(supplier.get());
+
     }
 }
