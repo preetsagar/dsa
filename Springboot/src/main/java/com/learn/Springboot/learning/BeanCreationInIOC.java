@@ -399,3 +399,57 @@ class WithoutVolatileClass{
         System.out.println("Updating the value of keepRunning " + keepRunning + " So... t1 thread should stop");
     }
 }
+
+class Address{
+    public String getStreet() {
+        return street;
+    }
+
+    public void setStreet(String street) {
+        this.street = street;
+    }
+
+    public Address(String street) {
+        this.street = street;
+    }
+
+    private String street;
+}
+
+final class ImmutablePersonClass{
+    public String getName() {
+        return name;
+    }
+
+    public Address getAddress() {
+        return new Address(this.address.getStreet());
+    }
+
+    private final String name;
+    private final Address address;
+
+    public ImmutablePersonClass(String name, Address address){
+        this.name = name;
+        this.address = new Address(address.getStreet());
+    }
+
+}
+
+class TestImmutablePersonClass{
+    public static void main(String[] args) {
+        Address oldAddress = new Address("Old Address");
+        ImmutablePersonClass immutablePersonClass = new ImmutablePersonClass("Aman", oldAddress);
+        System.out.println(immutablePersonClass.getName());
+        System.out.println(immutablePersonClass.getAddress().getStreet());
+
+        Address address = immutablePersonClass.getAddress();
+        address.setStreet("Street2");
+
+        System.out.println(immutablePersonClass.getName());
+        System.out.println(immutablePersonClass.getAddress().getStreet());
+
+        oldAddress.setStreet("Street3");
+        System.out.println(immutablePersonClass.getName());
+        System.out.println(immutablePersonClass.getAddress().getStreet());
+    }
+}
