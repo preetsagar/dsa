@@ -381,3 +381,21 @@ class testSingletonClass{
     }
 }
 
+
+class WithoutVolatileClass{
+    static volatile boolean keepRunning = true;
+
+    public static void main(String[] args) throws InterruptedException {
+        Thread t1 = new Thread (() -> {
+            while (keepRunning) {
+                // keep running
+            }
+        });
+
+        t1.start();
+
+        Thread.sleep(1000);
+        keepRunning = false;
+        System.out.println("Updating the value of keepRunning " + keepRunning + " So... t1 thread should stop");
+    }
+}
