@@ -328,3 +328,56 @@ class GenericClass{
     }
 
 }
+
+
+class SingletonClass{
+    private static volatile SingletonClass singletonClass;
+    private SingletonClass(){}
+
+    static public SingletonClass getSingletonInstance(){
+        if(singletonClass == null){
+            synchronized(SingletonClass.class){
+                if(singletonClass == null){
+                    singletonClass = new SingletonClass();
+                }
+            }
+        }
+        return singletonClass;
+    }
+}
+
+class testSingletonClass{
+    public static void main(String[] args) throws InterruptedException {
+
+        Set<SingletonClass> set = new HashSet<>();
+
+        Thread t1 = new Thread (() -> {
+            for(int i = 0; i < 100; i++){
+                set.add(SingletonClass.getSingletonInstance());
+            }
+        });
+
+        Thread t2 = new Thread(() -> {
+            for(int i = 0; i < 100; i++){
+                set.add(SingletonClass.getSingletonInstance());
+            }
+        });
+
+        Thread t3 = new Thread(() -> {
+            for(int i = 0; i < 100; i++){
+                set.add(SingletonClass.getSingletonInstance());
+            }
+        });
+
+        t1.start();
+        t2.start();
+        t3.start();
+
+        t2.join();
+        t1.join();
+        t3.join();
+
+        System.out.println(set.size());
+    }
+}
+
