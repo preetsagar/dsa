@@ -14,7 +14,9 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
-import java.util.Objects;
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.util.*;
 
 @Component
 @Lazy
@@ -213,4 +215,116 @@ class AspectClass{
     public void test(){
         System.out.println("Aspet oriented Programming");
     }
+}
+
+
+
+class ArandonClass{
+    public void test(){
+        System.out.println("ArandonClass created");
+    }
+}
+
+class AnotherClass extends ArandonClass{
+    public void test2(){
+        System.out.println("AnotherClass created");
+    }
+}
+
+class mainRandom {
+        AnotherClass anotherClass = new AnotherClass();
+        ArandonClass arandonClass = new AnotherClass();
+
+        void test3(){
+            anotherClass.test2();
+//            arandonClass.test2();
+        }
+
+        BigDecimal bigDecimal = new BigDecimal(123);
+}
+
+
+
+class TestMain{
+    public static void main(String[] args) {
+        List arrayList = new ArrayList();
+        arrayList.add(1);
+        arrayList.add("Geek"); // no compiler error
+
+        List<Integer> arrayList2 = new ArrayList();
+        arrayList2.add(1);
+//        arrayList2.add("Geek"); // compiler error
+
+
+        class genericClass <T extends Number, R>{
+            private T t;
+            private R r;
+
+            public T test(){
+                return t;
+            }
+
+            public void setR(R r){
+                this.r = r;
+            }
+        }
+        genericClass<Integer, String> genericClass = new genericClass();
+        genericClass<Double, String> genericClass2 = new genericClass();
+        genericClass<Float, String> genericClass3 = new genericClass();
+        genericClass<BigInteger, String> genericClass4 = new genericClass();
+//        genericClass<String, String> genericClass5 = new genericClass(); // compiler error
+
+
+    }
+}
+
+class Vehicle{
+    public void  test(){
+        System.out.println("Vehicle created");
+    }
+}
+
+class Car extends Vehicle{
+    public void  test(){
+        System.out.println("Car created" + this.hashCode());
+    }
+}
+
+class Bus extends Vehicle{
+    public void  test(){
+        System.out.println("Bus created" + this.hashCode());
+    }
+}
+
+
+class GenericClass{
+
+    static void addBus(List<? super Bus> busList){
+        busList.add(new Bus());
+    }
+
+    static void addCar(List<? super Car> busList){
+        busList.add(new Car());
+    }
+
+    static void test(List<? extends Vehicle> vehicleList){
+        for(Vehicle vehicle : vehicleList){
+            vehicle.test();
+        }
+    }
+
+    public static void main(String[] args) {
+        List<Car> carList = new ArrayList<>();
+        addCar(carList);
+        addCar(carList);
+
+        List<Bus> busList = new ArrayList<>();
+        addBus(busList);
+        addBus(busList);
+
+        test(carList);
+        test(busList);
+
+    }
+
 }
