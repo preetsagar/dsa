@@ -621,3 +621,38 @@ class BooleanNull{
 
     }
 }
+
+class Employee{
+    private String name;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    private int id;
+    public Employee(String name) {
+        this.name = name;
+    }
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, id);
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if(this == obj) return true;
+        Employee employee = (Employee)obj;
+        if(employee.getId() == this.id && employee.getName().equals(this.name)) {
+            return true;
+        }
+        return false;
+    }
+}
