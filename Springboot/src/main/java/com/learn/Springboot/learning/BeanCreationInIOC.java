@@ -608,3 +608,16 @@ class EffectiveFinalVariable{
 //        num = 200; // this creates compiler error
     }
 }
+
+class BooleanNull{
+    public static void main(String[] args) {
+        Boolean active = true;
+
+        if(Boolean.TRUE.equals(active)){
+            System.out.println("True " + active);
+        }else {
+            System.out.println(active);
+        }
+
+    }
+}
