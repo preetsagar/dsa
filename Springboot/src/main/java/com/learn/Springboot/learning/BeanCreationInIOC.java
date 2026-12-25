@@ -511,3 +511,35 @@ class TestFunctionalInterface{
 
 @MyAnnotation
 class CustomAnnotation{}
+
+class Collection{
+    public static void main(String[] args) {
+        PriorityQueue<Integer> priorityQueue = new PriorityQueue<>();
+        priorityQueue.add(11);
+        priorityQueue.add(2);
+        priorityQueue.add(3);
+        System.out.println(priorityQueue.poll());
+        System.out.println(priorityQueue.poll());
+        System.out.println(priorityQueue.poll());
+        System.out.println(priorityQueue.poll());
+
+        List<Integer> list = new ArrayList<>();
+        List<Integer> list2 = new LinkedList<>();
+
+        Deque<Integer> q1 = new ArrayDeque<>();
+        Queue<Integer> q2 = new PriorityQueue<>();
+
+
+        Set<Integer> set = new HashSet<>();
+        Set<Integer> set2 = new LinkedHashSet<>();
+        Set<Integer> set3 = new TreeSet<>();
+
+        Map<Integer, Integer> map = new HashMap<>();
+        Map<Integer, Integer> map2 = new LinkedHashMap<>();
+        Map<Integer, Integer> map3 = new Hashtable<>();
+        Map<Integer, Integer> map4 = new TreeMap<>();
+
+    }
+}
+
+
