@@ -597,8 +597,13 @@ class EffectiveFinalVariable{
     public static void main(String[] args) {
         int num = 100;
         System.out.println(num);
+        StringBuffer stringBuffer = new StringBuffer();
 
         Thread t1 = new Thread(() -> {
+//            num=100;
+            for (int i = 0; i < 100; i++) {
+                stringBuffer.append('a');
+            }
             System.out.println(Thread.currentThread().getName());
             System.out.println(num);
         });
