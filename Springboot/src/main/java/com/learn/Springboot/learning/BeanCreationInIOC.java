@@ -21,6 +21,7 @@ import java.lang.annotation.Target;
 import java.math.BigDecimal;
 import java.math.BigInteger;
 import java.util.*;
+import java.util.concurrent.*;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -543,3 +544,51 @@ class Collection{
 }
 
 
+class ThreadPoolExecutorClass{
+
+    public static void main(String[] args) throws ExecutionException, InterruptedException {
+        ThreadPoolExecutor threadPoolExecutor =
+                new ThreadPoolExecutor(2, 4,1000,
+                        TimeUnit.MICROSECONDS, new ArrayBlockingQueue<>(10));
+
+        ThreadPoolExecutor threadPoolExecutor2 =
+                new ThreadPoolExecutor(2, 4,1000,
+                        TimeUnit.MICROSECONDS, new LinkedBlockingQueue<>());
+
+        threadPoolExecutor.allowCoreThreadTimeOut(true);
+
+        Future<String> future = threadPoolExecutor.submit(()->{
+            try {
+                System.out.println("Before shutdown");
+                Thread.sleep(3000);
+                System.out.println("Active Now");
+                return "Test String";
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        });
+
+        System.out.println(future.get());
+        Thread.sleep(4000);
+        System.out.println(future.get());
+
+        ExecutorService executorService = Executors.newSingleThreadExecutor();
+
+
+        CompletableFuture<String> future1 = CompletableFuture.supplyAsync(()->{
+            try {
+                Thread.sleep(1000);
+                System.out.println(Thread.currentThread().getName());
+                return "Test String";
+            } catch (InterruptedException e) {
+                throw new RuntimeException(e);
+            }
+        }, threadPoolExecutor).thenApply((String) -> {
+            System.out.println(Thread.currentThread().getName());
+            return "Test String".toLowerCase();
+        });
+
+
+        System.out.println(future1.get());
+    }
+}
