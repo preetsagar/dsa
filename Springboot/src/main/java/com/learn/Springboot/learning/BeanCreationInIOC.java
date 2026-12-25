@@ -592,3 +592,19 @@ class ThreadPoolExecutorClass{
         System.out.println(future1.get());
     }
 }
+
+class EffectiveFinalVariable{
+    public static void main(String[] args) {
+        int num = 100;
+        System.out.println(num);
+
+        Thread t1 = new Thread(() -> {
+            System.out.println(Thread.currentThread().getName());
+            System.out.println(num);
+        });
+
+        t1.start();
+
+//        num = 200; // this creates compiler error
+    }
+}
