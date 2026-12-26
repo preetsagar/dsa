@@ -14,6 +14,7 @@ import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
+import javax.xml.stream.events.Characters;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -26,6 +27,8 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Component
 @Lazy
@@ -724,6 +727,63 @@ class TestComparable{
             System.out.println(e.getId());
         }
 
+
+    }
+}
+
+
+class StreamClass{
+    public static void main(String[] args) {
+        String str = "Helloaaaaaaa World";
+
+         List<String> charArr = Arrays.asList(str.split(""))
+                 .stream()
+                 .distinct()
+                 .filter((s)-> !s.equalsIgnoreCase(" "))
+                 .collect(Collectors.toList());
+
+         System.out.println(charArr);
+
+         List<Integer> l1 = Arrays.asList(1, 32, 3, 4, 535, 3, 39, 12, 100);
+
+        System.out.println(l1);
+
+        List<Integer> collect = l1.stream()
+                .distinct()
+                .sorted((a, b)->{
+                    if(a == b){
+                        return 0;
+                    }else if(a < b){
+                        return 1;
+                    }else return -1;
+                })
+                .collect(Collectors.toList());
+        System.out.println(collect);
+
+        List<Integer> collect1 = l1.stream()
+                .filter(a -> a % 2 != 0)
+                .map(a -> a * a)
+                .collect(Collectors.toList());
+
+        System.out.println(collect1);
+
+        List<Integer> collect2 = l1.stream()
+                .skip(1)
+                .limit(2)
+                .collect(Collectors.toList());
+        System.out.println(collect2);
+
+        Optional<Integer> first = l1.stream()
+                .distinct()
+                .sorted()
+                .skip(1)
+                .findFirst();
+
+        System.out.println(first.get());
+
+        Map<Boolean, List<Integer>> collect3 = l1.stream()
+                .collect(Collectors.partitioningBy(s -> s % 2 == 0));
+        System.out.println(collect3);
 
     }
 }
