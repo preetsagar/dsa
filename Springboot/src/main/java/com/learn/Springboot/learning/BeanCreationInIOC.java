@@ -661,3 +661,69 @@ class Employee{
         return false;
     }
 }
+
+
+class Emp implements Comparable{
+    private int id;
+
+    public Emp(int id) {
+        this.id = id;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    @Override
+    public int compareTo(Object o) {
+        Emp emp = (Emp)o;
+        if(emp.getId() == this.id){
+            return 0;
+        }else if(emp.getId() > this.id){
+            return 1;
+        }
+        return -1;
+    }
+}
+
+class TestComparable{
+    public static void main(String[] args) {
+        Emp e1 = new Emp(12);
+        Emp e2 = new Emp(2);
+        Emp e3 = new Emp(33);
+        Emp e4 = new Emp(4);
+
+        List<Emp> empList = new ArrayList<>();
+        empList.add(e1);
+        empList.add(e2);
+        empList.add(e3);
+        empList.add(e4);
+//        for(Emp e:empList){
+//            System.out.println(e.getId());
+//        }
+
+        Collections.sort(empList);
+
+        for(Emp e:empList){
+            System.out.println(e.getId());
+        }
+
+        Collections.sort(empList, (e11, e22)->{
+            if(e11.getId() == e22.getId()){
+                return 0;
+            }else if(e11.getId() < e22.getId()){
+                return -1;
+            }return 1;
+        });
+
+        for(Emp e:empList){
+            System.out.println(e.getId());
+        }
+
+
+    }
+}
